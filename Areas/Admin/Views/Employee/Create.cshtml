@@ -1,0 +1,36 @@
+﻿@using Dewi.Areas.Admin.ViewModels.Employee
+@using Dewi.Models
+@model CreateEmployeeVM
+<h1>Create Employee</h1>
+<form asp-controller="Employee" asp-action="Create" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" asp-for="Name" id="name" placeholder="Add name...">
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label for="surname" class="form-label">Suname</label>
+        <input type="text" class="form-control" asp-for="Surname" id="surname" placeholder="Add surname...">
+        <span asp-validation-for="Surname" class="text-danger"></span>
+    </div>
+    <select class="form-select">
+        <option selected>Select Position</option>
+        @foreach(Position position in ViewBag.Positions)
+            {
+            <option value="@position.Id">@position.Name</option>
+                
+            }
+           
+        
+    </select>
+    <div class="mb-3">
+        <label for="imagefile" class="form-label">Select Image</label>
+        <input type="file" class="form-control" asp-for="ImageFile " id="imagefile" >
+        <span asp-validation-for="ImageFile" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <button type="submit">Submit</button>
+    </div>
+
+</form>

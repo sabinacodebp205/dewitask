@@ -1,0 +1,14 @@
+﻿@using Dewi.Areas.Admin.ViewModels.Position
+@model CreatePositionVM
+<h1>Update Position</h1>
+<form asp-controller="Position" asp-action="Update">
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" asp-for="Name" id="name" placeholder="Add name...">
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <button type="submit">Submit</button>
+    </div>
+
+</form>

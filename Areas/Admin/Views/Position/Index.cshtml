@@ -1,0 +1,50 @@
+﻿@using Dewi.Models
+@model List<Position>
+<a asp-controller="Position" asp-action="Create">Create Position</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Name</th>
+            <th scope="col">IsDeleted</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var position in Model)
+        {
+        <tr>
+            <th scope="row">@position.Id</th>
+            <td>@position.Name</td>
+             @if(position.IsDeleted==true)
+                {
+                    <td class="text-danger">Silinib</td>
+                }
+                else
+                {
+                    <td class="text-success">Silinmeyib</td>
+                }
+                <td>
+                    @if(position.IsDeleted==true)
+                    {
+                        <form asp-controller="Position" asp-action="Restore" asp-route-id="@position.Id">
+                            <button type="submit" class="btn btn-success">Restore</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-controller="Position" asp-action="Delete" asp-route-id="@position.Id">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    
+                    }
+                </td>
+                <td>
+                    <a class="btn btn-warning" asp-controller="Position" asp-action="Update" asp-route-id="@position.Id">Update</a>
+                </td>
+            </tr>
+            
+        }
+       
+    </tbody>
+</table>

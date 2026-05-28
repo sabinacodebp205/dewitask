@@ -1,0 +1,58 @@
+﻿@using Dewi.Models
+@model List<Employee>
+<a asp-controller="Employee" asp-action="Create">Create Employee</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Name</th>
+            <th scope="col">Surname</th>
+            <th scope="col">Position</th>
+            <th scope="col">Image</th>
+            <th scope="col">IsDeleted</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var employee in Model)
+        {
+            <tr>
+                <th scope="row">@employee.Id</th>
+                <td>@employee.Name</td>
+                <td>@employee.Surname</td>
+                <td>@employee.Position.Name</td>
+                <td>
+                    <img width="60px" height="60px" src="~/upload/employee/@employee.ImageUrl"/>
+                </td>
+                @if (employee.IsDeleted == true)
+                {
+                    <td class="text-danger">Silinib</td>
+                }
+                else
+                {
+                    <td class="text-success">Silinmeyib</td>
+                }
+                <td>
+                    @if (employee.IsDeleted == true)
+                    {
+                        <form asp-controller="Employee" asp-action="Restore" asp-route-id="@employee.Id">
+                            <button type="submit" class="btn btn-success">Restore</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-controller="Employee" asp-action="Delete" asp-route-id="@employee.Id">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    
+                    }
+                </td>
+                <td>
+                    <a class="btn btn-warning" asp-controller="Employee" asp-action="Update" asp-route-id="@employee.Id">Update</a>
+                </td>
+            </tr>
+            
+        }
+       
+    </tbody>
+</table>
